@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meet a Baby Crocodile - Learning App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    const storyContent = [
+      { en: "Meet a Baby Crocodile. By Jon M. Fishman. Did you know that baby crocodiles hatch from eggs?", zh: "认识鳄鱼宝宝。作者：乔恩·M·菲什曼。你知道鳄鱼宝宝是从蛋里孵化出来的吗？" },
+      { en: "From Egg to Baby. A mother Australian saltwater crocodile scrapes the ground. She makes a nest. She lays about fifty eggs in the nest.", zh: "从蛋到宝宝。一只澳洲咸水鳄妈妈在地面上抓挠。她筑了一个巢。她在巢里产下大约五十枚蛋。" },
+      { en: "Crocodiles build nests near water. Floods sometimes cover crocodile nests in water. The nests help protect the eggs from floods. Crocodile nests are made of plants and mud.", zh: "鳄鱼在水边筑巢。洪水有时会淹没鳄鱼巢。巢穴有助于保护蛋不受洪水侵袭。鳄鱼巢是由植物和泥土制成的。" },
+      { en: "The mother crocodile guards the nest. She keeps her eggs safe from predators. If a mother crocodile does not protect her nest, lizards or pigs might eat her eggs.", zh: "鳄鱼妈妈守护着巢穴。她保护她的蛋免受捕食者的伤害。如果鳄鱼妈妈不保护她的巢穴，蜥蜴或猪可能会吃掉她的蛋。" },
+      { en: "The eggs start to hatch in about ninety days. Once the baby crocodiles are hatched, they are called hatchlings. They are about 11 inches (28 centimeters) long. That’s as long as a sheet of notebook paper.", zh: "蛋在大约九十天后开始孵化。鳄鱼宝宝一旦孵化出来，就被称为“雏鳄”。它们大约有11英寸（28厘米）长。这和一张笔记本纸一样长。" },
+      { en: "Emptying the Nest. The mother crocodile listens for sounds from her nest. Chirp! Chirp! The hatchlings call to their mother. She digs up the nest to uncover the hatchlings.", zh: "清理巢穴。鳄鱼妈妈倾听巢穴里传来的声音。“啾！啾！”雏鳄在呼唤它们的妈妈。她挖开巢穴，让雏鳄露出来。" },
+      { en: "Sometimes a baby crocodile can get out of its egg without help. If a baby has trouble getting out of its egg, the mother will help. The mother crocodile gently rolls the egg in her mouth to break the shell. This helps the baby hatch.", zh: "有时鳄鱼宝宝不需要帮助就能从蛋里爬出来。如果宝宝破壳有困难，妈妈会帮忙。鳄鱼妈妈会轻轻地把蛋含在嘴里滚动，使蛋壳破碎。这能帮助宝宝孵化。" },
+      { en: "The mother picks up each hatchling in her mouth. She carries it to the water. This hatchling sits on its mother. It is resting in the water.", zh: "妈妈把每只雏鳄都含在嘴里。她把它们带到水边。这只雏鳄坐在妈妈身上。它正在水中休息。" },
+      { en: "The mother stays with the hatchlings. She protects them from predators such as adult crocodiles. Crocodile hatchlings look like small adult crocodiles.", zh: "妈妈和雏鳄待在一起。她保护它们免受成年鳄鱼等捕食者的伤害。雏鳄看起来就像缩小的成年鳄鱼。" },
+      { en: "Learning to Hunt. Crocodile eggs have yolks. The yolks feed the babies before they hatch. After they hatch, the hatchlings eat the rest of the yolk. An egg yolk can feed a hatchling for up to two weeks.", zh: "学习捕猎。鳄鱼蛋有卵黄。在孵化前，卵黄为宝宝提供营养。孵化后，雏鳄会吃掉剩下的卵黄。一个蛋黄可以供养一只雏鳄长达两周。" },
+      { en: "Hatchlings practice hunting. They catch insects and other small animals. Hatchlings catch insects in their strong jaws. Adult crocodiles have the strongest bites in the world.", zh: "雏鳄练习捕猎。它们捕捉昆虫和其他小动物。雏鳄用它们强壮的颚捕捉昆虫。成年鳄鱼拥有世界上最强大的咬合力。" },
+      { en: "The hatchlings grow. They begin to hunt bigger prey. They eat fish, birds, snakes, and small mammals.", zh: "雏鳄慢慢长大。它们开始捕猎更大的猎物。它们吃鱼、鸟、蛇和小型哺乳动物。" },
+      { en: "Crocodiles hunt mostly at night. They wait in the water for prey to come near. They sneak up on prey from underwater. Crocodiles are hard to spot in the water. Only their eyes poke above the surface.", zh: "鳄鱼主要在夜间捕猎。它们在水中等待猎物靠近。它们从水下潜行接近猎物。鳄鱼在水中很难被发现。只有它们的眼睛露出水面。" },
+      { en: "Growing Up. The young crocodiles leave their mother after about eight months. They spend most of their time alone.", zh: "成长。幼鳄在大约八个月后离开母亲。它们大部分时间都独自生活。" },
+      { en: "Crocodiles are cold-blooded. They lie in the sun to warm up. When they get too hot, they go into the water to cool off. This crocodile is warming up in the sun.", zh: "鳄鱼是冷血动物。它们躺在阳光下取暖。当它们太热时，就会进入水中降温。这只鳄鱼正在阳光下取暖。" },
+      { en: "A female crocodile is ready to lay eggs when she is ten to twelve years old. A male is ready for a mate at about sixteen years of age. A full-grown male crocodile (left) is bigger than a full-grown female crocodile (right).", zh: "母鳄在十到十二岁时准备好产卵。公鳄在大约十六岁时准备好交配。成年公鳄（左）比成年母鳄（右）体型更大。" },
+      { en: "Most crocodiles live for forty to seventy years. Some may live as long as one hundred years!", zh: "大多数鳄鱼能活四十到七十年。有些甚至能活到一百年！" },
+      { en: "Crocodile Life Cycle: Time until eggs hatch: ninety days. Baby crocodile eats yolk and prey right away. Leaves its mother: eight months. Fully grown: ten to sixteen years. Life span: forty to one hundred years.", zh: "鳄鱼生命周期：蛋孵化所需时间：九十天。鳄鱼宝宝立即食用卵黄和猎物。离开母亲：八个月。完全成年：十到十六年。寿命：四十到一百年。" },
+      { en: "Habitat in Focus. Saltwater crocodiles don’t just live in Australia. They swim long distances to Asia and islands in the Pacific Ocean.", zh: "栖息地聚焦。咸水鳄不仅生活在澳大利亚。它们会长途跋涉游向亚洲和太平洋上的岛屿。" },
+      { en: "People need to be careful when they are in a crocodile habitat. Crocodiles attack and kill people every year. But people are far more dangerous to crocodiles than crocodiles are to people.", zh: "当人们在鳄鱼栖息地时需要小心。鳄鱼每年都会攻击并杀死人类。但对鳄鱼来说，人类比鳄鱼对人类要危险得多。" },
+      { en: "The temperature of the nest determines whether baby crocodiles will be male or female. More males hatch when the nest is warm. Females hatch when the nest is cooler.", zh: "巢穴的温度决定了鳄鱼宝宝是雄性还是雌性。巢穴温暖时，孵化出的雄性更多。巢穴较凉爽时，孵化出的雌性更多。" },
+      { en: "Fun Facts. Crocodiles speak to one another. They make at least four different noises! Saltwater crocodiles are the largest reptiles in the world.", zh: "趣味小知识。鳄鱼会互相交流。它们至少能发出四种不同的声音！咸水鳄是世界上最大的爬行动物。" },
+      { en: "Crocodiles don’t chew their food. They swallow stones to help break up food in their stomach. Crocodiles have been around for a long time. They come from a group of animals that is more than 205 million years old.", zh: "鳄鱼不咀嚼食物。它们吞下石头来帮助磨碎胃里的食物。鳄鱼已经存在很长时间了。它们来自一个拥有超过2.05亿年历史的动物群体。" },
+      { en: "Glossary. cold-blooded: having a body temperature that changes depending on the temperature outside. flood: a large amount of water covering land. hatchling: a baby crocodile. mammal: an animal that gives milk to its young and usually has hair. mate: a partner. predator: an animal that hunts other animals for food. prey: animals that other animals eat. yolk: the yellow part of an egg that provides food for the baby.", zh: "词汇表。冷血动物：体温随外界温度变化而变化的动物。洪水：覆盖陆地的大量水。雏鳄：鳄鱼宝宝。哺乳动物：给幼崽喂奶且通常有毛发的动物。配偶：伙伴。捕食者：捕杀其他动物作为食物的动物。猎物：被其他动物捕食的动物。卵黄：蛋中为宝宝提供食物的黄色部分。" }
+    ];
+
+    const youngWriterSecrets = [
+      { title: "拟声词的使用 (Onomatopoeia)", description: "作者使用了 \"Chirp! Chirp!\" 来模拟雏鳄发出的声音，让读者仿佛听到了小鳄鱼在巢穴中呼唤母亲，增强了阅读的生动感。" },
+      { title: "具象的比喻 (Comparison)", description: "为了让小读者理解11英寸有多长，作者将其比作 \"a sheet of notebook paper\"（一张笔记本纸），用生活中常见的物品解释抽象的长度单位。" },
+      { title: "关键细节的编织 (Fact-weaving)", description: "作者将枯燥的科普知识（如性别受温度影响）编织在描述巢穴的段落中，如 \"More males hatch when the nest is warm,\" 使科学事实更容易被接受。" }
+    ];
+
+    const multipleChoiceQuestions = [
+      { id: 1, question: "How many eggs does a mother saltwater crocodile typically lay?", options: ["Five", "Fifty", "One hundred", "Twenty"], answer: "Fifty" },
+      { id: 2, question: "What material is a crocodile nest made of? (Multiple Choice)", options: ["Plants", "Sand", "Mud", "Stones"], answer: ["Plants", "Mud"], isMultiple: true },
+      { id: 3, question: "How long does it take for crocodile eggs to hatch?", options: ["30 days", "60 days", "90 days", "120 days"], answer: "90 days" },
+      { id: 4, question: "What are baby crocodiles called once they hatch?", options: ["Puppies", "Calves", "Hatchlings", "Cubs"], answer: "Hatchlings" },
+      { id: 5, question: "How does a mother crocodile help a baby that cannot break its shell?", options: ["She uses her claws.", "She steps on the egg.", "She rolls it in her mouth.", "She leaves it alone."], answer: "She rolls it in her mouth." },
+      { id: 6, question: "How long can an egg yolk feed a hatchling after it hatches?", options: ["Two days", "Two weeks", "Two months", "Eight months"], answer: "Two weeks" },
+      { id: 7, question: "Which animals are mentioned as potential predators of crocodile eggs? (Multiple Choice)", options: ["Lizards", "Pigs", "Birds", "Lions"], answer: ["Lizards", "Pigs"], isMultiple: true },
+      { id: 8, question: "When do crocodiles usually hunt?", options: ["In the morning", "At noon", "At night", "In the afternoon"], answer: "At night" },
+      { id: 9, question: "What determines if a baby crocodile will be male or female?", options: ["The size of the egg", "The temperature of the nest", "The location of the water", "The age of the mother"], answer: "The temperature of the nest" },
+      { id: 10, question: "Why do crocodiles swallow stones?", options: ["To stay underwater", "To sharpen their teeth", "To help break up food in their stomach", "Because they like the taste"], answer: "To help break up food in their stomach" }
+    ];
+
+    const trueFalseQuestions = [
+      { id: 1, statement: "Saltwater crocodiles only live in Australia.", answer: false },
+      { id: 2, statement: "A baby crocodile is about the length of a sheet of notebook paper.", answer: true },
+      { id: 3, statement: "Crocodiles chew their food thoroughly before swallowing.", answer: false },
+      { id: 4, statement: "Male crocodiles are generally larger than female crocodiles.", answer: true },
+      { id: 5, statement: "Young crocodiles leave their mother when they are one week old.", answer: false },
+      { id: 6, statement: "Crocodiles are warm-blooded animals.", answer: false },
+      { id: 7, statement: "Adult crocodiles can sometimes be predators to hatchlings.", answer: true },
+      { id: 8, statement: "A crocodile nest helps protect eggs from floods.", answer: true },
+      { id: 9, statement: "Crocodiles can live up to 100 years.", answer: true },
+      { id: 10, statement: "The mother crocodile carries hatchlings to the water in her mouth.", answer: true }
+    ];
+
+    const storyClozeText = [
+      { text: "A mother " }, { blank: true, answer: "Australian", id: "cloze-1" },
+      { text: " saltwater crocodile builds a nest " }, { blank: true, answer: "made", id: "cloze-2" },
+      { text: " of plants and mud. She " }, { blank: true, answer: "lays", id: "cloze-3" },
+      { text: " about fifty eggs. She " }, { blank: true, answer: "guards", id: "cloze-4" },
+      { text: " the nest from predators like lizards. After ninety days, the " }, { blank: true, answer: "hatchlings", id: "cloze-5" },
+      { text: " call their mother with a " }, { blank: true, answer: "chirp", id: "cloze-6" },
+      { text: " sound. The mother " }, { blank: true, answer: "digs", id: "cloze-7" },
+      { text: " up the nest to help them. She " }, { blank: true, answer: "carries", id: "cloze-8" },
+      { text: " the babies to the water in her " }, { blank: true, answer: "mouth", id: "cloze-9" },
+      { text: ". Baby crocodiles eat " }, { blank: true, answer: "yolk", id: "cloze-10" },
+      { text: " to stay strong. They practice " }, { blank: true, answer: "hunting", id: "cloze-11" },
+      { text: " for insects. As they " }, { blank: true, answer: "grow", id: "cloze-12" },
+      { text: ", they eat fish and snakes. Crocodiles are " }, { blank: true, answer: "cold-blooded", id: "cloze-13" },
+      { text: " animals. They " }, { blank: true, answer: "lie", id: "cloze-14" },
+      { text: " in the sun to get warm. They can live up to " }, { blank: true, answer: "one", id: "cloze-15" },
+      { text: " hundred years." }
+    ];
+
+    const grammarWorkout = [
+      { id: 1, sentence: "The mother crocodile ________ (scrape) the ground to make a nest.", answer: "scrapes" },
+      { id: 2, sentence: "The eggs start to ________ (hatch) in ninety days.", answer: "hatch" },
+      { id: 3, sentence: "The baby is about 11 ________ (inch) long.", answer: "inches" },
+      { id: 4, sentence: "The mother ________ (gentle) rolls the egg in her mouth.", answer: "gently" },
+      { id: 5, sentence: "The hatchlings ________ (be) called baby crocodiles.", answer: "are" },
+      { id: 6, sentence: "Adult crocodiles have the ________ (strong) bites in the world.", answer: "strongest" },
+      { id: 7, sentence: "They hunt ________ (main) at night.", answer: "mainly" },
+      { id: 8, sentence: "A male is ready for a ________ (mate) at sixteen.", answer: "mate" },
+      { id: 9, sentence: "People are more ________ (danger) to crocodiles than vice versa.", answer: "dangerous" },
+      { id: 10, sentence: "The temperature ________ (determine) the baby's gender.", answer: "determines" }
+    ];
+
+    const practicalPhrases = [
+      { id: 1, phrase: "scrape the ground", example: "A mother Australian saltwater crocodile scrapes the ground.", enMeaning: "To scratch or rub the surface of the earth.", zhMeaning: "抓挠地面", dailyExample: "The dog scrapes the ground before it lies down." },
+      { id: 2, phrase: "made of", example: "Crocodile nests are made of plants and mud.", enMeaning: "Consisting of or produced from.", zhMeaning: "由...制成", dailyExample: "This table is made of solid wood." },
+      { id: 3, phrase: "safe from", example: "She keeps her eggs safe from predators.", enMeaning: "Protected from harm or danger.", zhMeaning: "免受...的伤害", dailyExample: "Keep the documents safe from fire." },
+      { id: 4, phrase: "hatch in", example: "The eggs start to hatch in about ninety days.", enMeaning: "To emerge from an egg after a certain period.", zhMeaning: "在...（时间内）孵化", dailyExample: "Chickens hatch in 21 days." },
+      { id: 5, phrase: "dig up", example: "She digs up the nest to uncover the hatchlings.", enMeaning: "To remove something from the ground by digging.", zhMeaning: "挖开/挖出", dailyExample: "We will dig up the potatoes tomorrow." },
+      { id: 6, phrase: "pick up", example: "The mother picks up each hatchling in her mouth.", enMeaning: "To lift or take something up.", zhMeaning: "叼起/捡起", dailyExample: "Please pick up your toys from the floor." },
+      { id: 7, phrase: "look like", example: "Crocodile hatchlings look like small adult crocodiles.", enMeaning: "To have a similar appearance to.", zhMeaning: "看起来像", dailyExample: "You look like your father." },
+      { id: 8, phrase: "sneak up on", example: "They sneak up on prey from underwater.", enMeaning: "To approach someone or something quietly and secretly.", zhMeaning: "潜行接近", dailyExample: "The cat tried to sneak up on the bird." },
+      { id: 9, phrase: "poke above", example: "Only their eyes poke above the surface.", enMeaning: "To stick out or extend above something.", zhMeaning: "露出...之上", dailyExample: "The mountain peaks poke above the clouds." },
+      { id: 10, phrase: "warm up", example: "They lie in the sun to warm up.", enMeaning: "To increase in temperature or become warm.", zhMeaning: "取暖/变暖", dailyExample: "I need a bowl of soup to warm up." }
+    ];
+
+    const vocabulary = [
+      { id: 1, word: "australian saltwater crocodile", phonetic: "/ɒˈstreɪliən ˈsɔːltˌwɔːtə ˈkrɒkədaɪl/", meaning: "澳洲咸水鳄", example: "A mother Australian saltwater crocodile scrapes the ground.", translation: "一只澳洲咸水鳄妈妈在地面上抓挠。", grammar: "专有名词。saltwater 表示“咸水的”，常用于描述海洋生物。" },
+      { id: 2, word: "cold-blooded", phonetic: "/ˌkəʊldˈblʌdɪd/", meaning: "冷血的", example: "Crocodiles are cold-blooded.", translation: "鳄鱼是冷血动物。", grammar: "形容词。having a body temperature that changes depending on the temperature outside." },
+      { id: 3, word: "flood", phonetic: "/flʌd/", meaning: "洪水", example: "Floods sometimes cover crocodile nests in water.", translation: "洪水有时会淹没鳄鱼巢。", grammar: "名词。a large amount of water covering land." },
+      { id: 4, word: "hatchling", phonetic: "/ˈhætʃlɪŋ/", meaning: "雏鳄；刚孵出的动物", example: "Once the baby crocodiles are hatched, they are called hatchlings.", translation: "鳄鱼宝宝一旦孵化出来，就被称为“雏鳄”。", grammar: "名词。a baby crocodile." },
+      { id: 5, word: "mammal", phonetic: "/ˈmæml/", meaning: "哺乳动物", example: "They eat fish, birds, snakes, and small mammals.", translation: "它们吃鱼、鸟、蛇和小型哺乳动物。", grammar: "名词。an animal that gives milk to its young and usually has hair." },
+      { id: 6, word: "mate", phonetic: "/meɪt/", meaning: "配偶", example: "A male is ready for a mate at about sixteen years of age.", translation: "公鳄在大约十六岁时准备好交配。", grammar: "名词。a partner." },
+      { id: 7, word: "predator", phonetic: "/ˈpredətə(r)/", meaning: "捕食者", example: "She keeps her eggs safe from predators.", translation: "她保护她的蛋免受捕食者的伤害。", grammar: "名词。an animal that hunts other animals for food." },
+      { id: 8, word: "prey", phonetic: "/preɪ/", meaning: "猎物", example: "They wait in the water for prey to come near.", translation: "它们在水中等待猎物靠近。", grammar: "名词。animals that other animals eat." },
+      { id: 9, word: "yolk", phonetic: "/jəʊk/", meaning: "卵黄", example: "The yolks feed the babies before they hatch.", translation: "在孵化前，卵黄为宝宝提供营养。", grammar: "名词。the yellow part of an egg that provides food for the baby." }
+    ];
+
+    // Icons
+    const BookOpen = () => <i data-lucide="book-open" className="w-6 h-6"></i>;
+    const Languages = () => <i data-lucide="languages" className="w-4 h-4"></i>;
+    const PenTool = () => <i data-lucide="pen-tool" className="w-4 h-4"></i>;
+    const GraduationCap = () => <i data-lucide="graduation-cap" className="w-4 h-4"></i>;
+    const CheckCircle2 = () => <i data-lucide="check-circle-2" className="w-6 h-6 text-emerald-500"></i>;
+    const XCircle = () => <i data-lucide="x-circle" className="w-6 h-6 text-red-500"></i>;
+    const XCircleSmall = () => <i data-lucide="x-circle" className="w-4 h-4 mt-0.5 shrink-0"></i>;
+
+    function App() {
+      const [activeTab, setActiveTab] = useState('story');
+
+      useEffect(() => {
+        lucide.createIcons();
+      }, [activeTab]);
+
+      return (
+        <div className="min-h-screen bg-slate-50 text-slate-900 font-sans pb-12">
+          <header className="bg-white border-b border-slate-200 sticky top-0 z-10">
+            <div className="max-w-5xl mx-auto px-4 h-16 flex items-center gap-3">
+              <div className="bg-emerald-100 p-2 rounded-lg text-emerald-600 flex items-center justify-center">
+                <BookOpen />
+              </div>
+              <div>
+                <h1 className="text-xl font-bold tracking-tight text-slate-900">Meet a Baby Crocodile</h1>
+                <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">Interactive Learning Guide</p>
+              </div>
+            </div>
+          </header>
+
+          <main className="max-w-5xl mx-auto px-4 py-8">
+            <div className="flex space-x-1 bg-slate-200/50 p-1 rounded-lg mb-8">
+              <button onClick={() => setActiveTab('story')} className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 text-sm font-medium rounded-md transition-all ${activeTab === 'story' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'}`}>
+                <Languages /> <span className="hidden sm:inline">Bilingual Story</span><span className="sm:hidden">Story</span>
+              </button>
+              <button onClick={() => setActiveTab('learning')} className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 text-sm font-medium rounded-md transition-all ${activeTab === 'learning' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'}`}>
+                <PenTool /> <span className="hidden sm:inline">Learning Guide</span><span className="sm:hidden">Learn</span>
+              </button>
+              <button onClick={() => setActiveTab('vocab')} className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 text-sm font-medium rounded-md transition-all ${activeTab === 'vocab' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'}`}>
+                <GraduationCap /> <span className="hidden sm:inline">Vocabulary & Phrases</span><span className="sm:hidden">Vocab</span>
+              </button>
+            </div>
+
+            {activeTab === 'story' && <StoryTab />}
+            {activeTab === 'learning' && <LearningTab />}
+            {activeTab === 'vocab' && <VocabTab />}
+          </main>
+        </div>
+      );
+    }
+
+    function StoryTab() {
+      return (
+        <div className="space-y-6">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-2xl font-bold tracking-tight">Story Reader</h2>
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              Bilingual Mode
+            </span>
+          </div>
+          <div className="grid gap-4">
+            {storyContent.map((paragraph, index) => (
+              <div key={index} className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div className="p-5">
+                  <p className="text-lg leading-relaxed text-slate-800 font-medium">{paragraph.en}</p>
+                </div>
+                <div className="h-px bg-slate-100 w-full"></div>
+                <div className="p-4 bg-slate-50">
+                  <p className="text-slate-600 leading-relaxed">{paragraph.zh}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    function LearningTab() {
+      return (
+        <div className="space-y-10">
+          <section>
+            <h3 className="text-2xl font-bold tracking-tight mb-4 flex items-center gap-2">
+              <span className="bg-blue-100 text-blue-700 p-1.5 rounded-md flex items-center justify-center"><PenTool /></span>
+              Young Writer's Secrets
+            </h3>
+            <div className="grid gap-4 md:grid-cols-3">
+              {youngWriterSecrets.map((secret, index) => (
+                <div key={index} className="bg-blue-50/50 border border-blue-100 rounded-xl p-5">
+                  <h4 className="text-lg font-semibold text-blue-900 mb-2">{secret.title}</h4>
+                  <p className="text-sm text-blue-800/80 leading-relaxed">{secret.description}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <div className="h-px bg-slate-200 w-full"></div>
+
+          <section>
+            <h3 className="text-2xl font-bold tracking-tight mb-4">Multiple Choice Challenge</h3>
+            <MultipleChoiceQuiz />
+          </section>
+
+          <div className="h-px bg-slate-200 w-full"></div>
+
+          <section>
+            <h3 className="text-2xl font-bold tracking-tight mb-4">True or False Quiz</h3>
+            <TrueFalseQuiz />
+          </section>
+
+          <div className="h-px bg-slate-200 w-full"></div>
+
+          <section>
+            <h3 className="text-2xl font-bold tracking-tight mb-4">Story Cloze Challenge</h3>
+            <ClozeChallenge />
+          </section>
+
+          <div className="h-px bg-slate-200 w-full"></div>
+
+          <section>
+            <h3 className="text-2xl font-bold tracking-tight mb-4">Grammar Workout</h3>
+            <GrammarWorkout />
+          </section>
+        </div>
+      );
+    }
+
+    function MultipleChoiceQuiz() {
+      const [answers, setAnswers] = useState({});
+      const [showResults, setShowResults] = useState(false);
+
+      const handleSingleChange = (questionId, value) => {
+        setAnswers(prev => ({ ...prev, [questionId]: value }));
+      };
+
+      const handleMultipleChange = (questionId, option, checked) => {
+        setAnswers(prev => {
+          const current = prev[questionId] || [];
+          if (checked) {
+            return { ...prev, [questionId]: [...current, option] };
+          } else {
+            return { ...prev, [questionId]: current.filter(item => item !== option) };
+          }
+        });
+      };
+
+      const checkAnswer = (question) => {
+        const userAnswer = answers[question.id];
+        if (!userAnswer) return null;
+
+        if (question.isMultiple) {
+          const userArr = userAnswer;
+          const correctArr = question.answer;
+          return userArr.length === correctArr.length && userArr.every(val => correctArr.includes(val));
+        } else {
+          return userAnswer === question.answer;
+        }
+      };
+
+      const score = multipleChoiceQuestions.reduce((acc, q) => acc + (checkAnswer(q) ? 1 : 0), 0);
+
+      return (
+        <div className="space-y-6">
+          {multipleChoiceQuestions.map((q, index) => {
+            const isCorrect = showResults ? checkAnswer(q) : null;
+            const borderClass = showResults ? (isCorrect ? 'border-l-emerald-500' : 'border-l-red-500') : 'border-l-slate-200';
+            
+            return (
+              <div key={q.id} className={`bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden border-l-4 ${borderClass}`}>
+                <div className="p-5">
+                  <h4 className="text-base font-medium flex gap-2 mb-4">
+                    <span className="text-slate-400">{index + 1}.</span>
+                    {q.question}
+                  </h4>
+                  <div className="space-y-3">
+                    {q.options.map(opt => {
+                      const isChecked = q.isMultiple ? (answers[q.id] || []).includes(opt) : answers[q.id] === opt;
+                      const isCorrectOption = q.isMultiple ? q.answer.includes(opt) : q.answer === opt;
+                      
+                      let labelClass = "text-sm font-medium leading-none cursor-pointer select-none";
+                      if (showResults) {
+                        if (isCorrectOption && isChecked) labelClass += " text-emerald-600 font-bold";
+                        else if (isCorrectOption && !isChecked) labelClass += " text-emerald-600";
+                        else if (!isCorrectOption && isChecked) labelClass += " text-red-600 line-through";
+                      }
+
+                      return (
+                        <label key={opt} className="flex items-center space-x-3 cursor-pointer">
+                          <input 
+                            type={q.isMultiple ? "checkbox" : "radio"}
+                            name={`q${q.id}`}
+                            className={`w-4 h-4 text-emerald-600 border-slate-300 focus:ring-emerald-600 ${q.isMultiple ? 'rounded' : 'rounded-full'}`}
+                            checked={isChecked}
+                            onChange={(e) => q.isMultiple ? handleMultipleChange(q.id, opt, e.target.checked) : handleSingleChange(q.id, opt)}
+                            disabled={showResults}
+                          />
+                          <span className={labelClass}>{opt}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                  
+                  {showResults && isCorrect === false && (
+                    <div className="mt-4 p-3 bg-red-50 text-red-800 text-sm rounded-md flex items-start gap-2">
+                      <XCircleSmall />
+                      <div>
+                        <span className="font-semibold">Correct Answer: </span>
+                        {Array.isArray(q.answer) ? q.answer.join(", ") : q.answer}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+          
+          <div className="flex items-center justify-between pt-2">
+            <button 
+              onClick={() => { setShowResults(true); setTimeout(() => lucide.createIcons(), 0); }}
+              disabled={showResults || Object.keys(answers).length < multipleChoiceQuestions.length}
+              className="px-4 py-2 bg-emerald-600 text-white font-medium rounded-md hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            >
+              Check Answers
+            </button>
+            
+            {showResults && (
+              <div className="text-lg font-bold">
+                Score: <span className={score === multipleChoiceQuestions.length ? "text-emerald-600" : "text-amber-600"}>
+                  {score} / {multipleChoiceQuestions.length}
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    function TrueFalseQuiz() {
+      const [answers, setAnswers] = useState({});
+      const [showResults, setShowResults] = useState(false);
+
+      const score = trueFalseQuestions.reduce((acc, q) => acc + (answers[q.id] === q.answer ? 1 : 0), 0);
+
+      return (
+        <div className="space-y-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            {trueFalseQuestions.map((q, index) => {
+              const isCorrect = showResults ? answers[q.id] === q.answer : null;
+              const bgClass = showResults ? (isCorrect ? 'bg-emerald-50/50 border-emerald-200' : 'bg-red-50/50 border-red-200') : 'bg-white border-slate-200';
+              
+              return (
+                <div key={q.id} className={`flex flex-col justify-between rounded-xl border shadow-sm p-5 ${bgClass}`}>
+                  <h4 className="text-sm font-medium leading-relaxed mb-4">
+                    <span className="text-slate-400 mr-2">{index + 1}.</span>
+                    {q.statement}
+                  </h4>
+                  <div className="mt-auto">
+                    <div className="flex gap-2">
+                      <button 
+                        className={`flex-1 py-1.5 px-3 text-sm font-medium rounded-md border transition-colors ${answers[q.id] === true ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`}
+                        onClick={() => setAnswers(prev => ({ ...prev, [q.id]: true }))}
+                        disabled={showResults}
+                      >
+                        True
+                      </button>
+                      <button 
+                        className={`flex-1 py-1.5 px-3 text-sm font-medium rounded-md border transition-colors ${answers[q.id] === false ? 'bg-red-600 text-white border-red-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`}
+                        onClick={() => setAnswers(prev => ({ ...prev, [q.id]: false }))}
+                        disabled={showResults}
+                      >
+                        False
+                      </button>
+                    </div>
+                    {showResults && !isCorrect && (
+                      <div className="mt-3 text-xs text-red-600 font-medium text-center">
+                        Correct answer: {q.answer ? "True" : "False"}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          
+          <div className="flex items-center justify-between pt-2">
+            <button 
+              onClick={() => setShowResults(true)} 
+              disabled={showResults || Object.keys(answers).length < trueFalseQuestions.length}
+              className="px-4 py-2 bg-emerald-600 text-white font-medium rounded-md hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            >
+              Check Answers
+            </button>
+            
+            {showResults && (
+              <div className="text-lg font-bold">
+                Score: <span className={score === trueFalseQuestions.length ? "text-emerald-600" : "text-amber-600"}>
+                  {score} / {trueFalseQuestions.length}
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    function ClozeChallenge() {
+      const [answers, setAnswers] = useState({});
+      const [showResults, setShowResults] = useState(false);
+
+      const blanks = storyClozeText.filter(item => item.blank);
+      const score = blanks.reduce((acc, item) => {
+        const userAnswer = (answers[item.id] || "").trim().toLowerCase();
+        return acc + (userAnswer === item.answer.toLowerCase() ? 1 : 0);
+      }, 0);
+
+      return (
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+          <div className="leading-loose text-lg text-slate-700">
+            {storyClozeText.map((item, index) => {
+              if (!item.blank) return <span key={index}>{item.text}</span>;
+
+              const userAnswer = answers[item.id] || "";
+              const isCorrect = showResults ? userAnswer.trim().toLowerCase() === item.answer.toLowerCase() : null;
+              
+              let inputClass = "inline-block w-32 mx-1 px-2 py-1 text-center border-b-2 border-slate-300 focus:border-emerald-500 focus:outline-none bg-transparent transition-colors";
+              if (showResults) {
+                if (isCorrect) inputClass += " border-emerald-500 text-emerald-700 font-bold bg-emerald-50";
+                else inputClass += " border-red-500 text-red-700 bg-red-50 line-through";
+              }
+
+              return (
+                <span key={item.id} className="relative inline-block">
+                  <input
+                    type="text"
+                    value={userAnswer}
+                    onChange={(e) => setAnswers(prev => ({ ...prev, [item.id]: e.target.value }))}
+                    disabled={showResults}
+                    className={inputClass}
+                    placeholder={item.answer[0] + "..."}
+                  />
+                  {showResults && !isCorrect && (
+                    <span className="absolute -top-6 left-1/2 -translate-x-1/2 text-xs font-bold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded shadow-sm whitespace-nowrap z-10">
+                      {item.answer}
+                    </span>
+                  )}
+                </span>
+              );
+            })}
+          </div>
+          
+          <div className="flex items-center justify-between pt-6 mt-6 border-t border-slate-100">
+            <button 
+              onClick={() => setShowResults(true)} 
+              disabled={showResults}
+              className="px-4 py-2 bg-emerald-600 text-white font-medium rounded-md hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            >
+              Check Answers
+            </button>
+            
+            {showResults && (
+              <div className="text-lg font-bold">
+                Score: <span className={score === blanks.length ? "text-emerald-600" : "text-amber-600"}>
+                  {score} / {blanks.length}
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    function GrammarWorkout() {
+      const [answers, setAnswers] = useState({});
+      const [showResults, setShowResults] = useState(false);
+
+      const score = grammarWorkout.reduce((acc, q) => {
+        const userAnswer = (answers[q.id] || "").trim().toLowerCase();
+        return acc + (userAnswer === q.answer.toLowerCase() ? 1 : 0);
+      }, 0);
+
+      return (
+        <div className="space-y-4">
+          {grammarWorkout.map((q, index) => {
+            const userAnswer = answers[q.id] || "";
+            const isCorrect = showResults ? userAnswer.trim().toLowerCase() === q.answer.toLowerCase() : null;
+            const parts = q.sentence.split("________");
+            const bgClass = showResults ? (isCorrect ? 'bg-emerald-50/30 border-emerald-200' : 'bg-red-50/30 border-red-200') : 'bg-white border-slate-200';
+            
+            return (
+              <div key={q.id} className={`rounded-xl border shadow-sm p-4 flex items-center gap-4 transition-colors ${bgClass}`}>
+                <div className="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center font-bold shrink-0">
+                  {index + 1}
+                </div>
+                <div className="flex-1 text-lg">
+                  <span>{parts[0]}</span>
+                  <span className="relative inline-block mx-2">
+                    <input
+                      type="text"
+                      value={userAnswer}
+                      onChange={(e) => setAnswers(prev => ({ ...prev, [q.id]: e.target.value }))}
+                      disabled={showResults}
+                      className={`w-32 h-8 px-2 text-center font-medium border rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500 ${showResults ? (isCorrect ? 'border-emerald-500 text-emerald-700 bg-emerald-50' : 'border-red-500 text-red-700 bg-red-50') : 'border-slate-300'}`}
+                    />
+                    {showResults && !isCorrect && (
+                      <span className="absolute -top-6 left-1/2 -translate-x-1/2 text-xs font-bold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded shadow-sm whitespace-nowrap z-10">
+                        {q.answer}
+                      </span>
+                    )}
+                  </span>
+                  <span>{parts[1]}</span>
+                </div>
+                {showResults && (
+                  <div className="shrink-0 flex items-center justify-center">
+                    {isCorrect ? <CheckCircle2 /> : <XCircle />}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+          
+          <div className="flex items-center justify-between pt-2">
+            <button 
+              onClick={() => { setShowResults(true); setTimeout(() => lucide.createIcons(), 0); }} 
+              disabled={showResults}
+              className="px-4 py-2 bg-emerald-600 text-white font-medium rounded-md hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            >
+              Check Answers
+            </button>
+            
+            {showResults && (
+              <div className="text-lg font-bold">
+                Score: <span className={score === grammarWorkout.length ? "text-emerald-600" : "text-amber-600"}>
+                  {score} / {grammarWorkout.length}
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    function VocabTab() {
+      return (
+        <div className="space-y-10">
+          <section>
+            <h3 className="text-2xl font-bold tracking-tight mb-4">Practical Phrases</h3>
+            <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-50 border-b border-slate-200">
+                  <tr>
+                    <th className="px-4 py-3 font-semibold text-slate-900 w-[150px]">Phrase</th>
+                    <th className="px-4 py-3 font-semibold text-slate-900">Meaning (EN/ZH)</th>
+                    <th className="px-4 py-3 font-semibold text-slate-900">Examples</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {practicalPhrases.map((phrase) => (
+                    <tr key={phrase.id} className="hover:bg-slate-50/50">
+                      <td className="px-4 py-3 font-medium text-emerald-700 align-top">{phrase.phrase}</td>
+                      <td className="px-4 py-3 align-top">
+                        <div className="font-medium mb-1">{phrase.enMeaning}</div>
+                        <div className="text-slate-500">{phrase.zhMeaning}</div>
+                      </td>
+                      <td className="px-4 py-3 align-top">
+                        <div className="italic mb-1 text-slate-700">"{phrase.example}"</div>
+                        <div className="text-slate-500">"{phrase.dailyExample}"</div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section>
+            <h3 className="text-2xl font-bold tracking-tight mb-4">Key Vocabulary</h3>
+            <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-50 border-b border-slate-200">
+                  <tr>
+                    <th className="px-4 py-3 font-semibold text-slate-900 w-[200px]">Word</th>
+                    <th className="px-4 py-3 font-semibold text-slate-900">Meaning</th>
+                    <th className="px-4 py-3 font-semibold text-slate-900">Example</th>
+                    <th className="px-4 py-3 font-semibold text-slate-900">Grammar</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {vocabulary.map((vocab) => (
+                    <tr key={vocab.id} className="hover:bg-slate-50/50">
+                      <td className="px-4 py-3 align-top">
+                        <div className="font-bold text-emerald-700">{vocab.word}</div>
+                        <div className="text-xs text-slate-500 font-mono mt-1">{vocab.phonetic}</div>
+                      </td>
+                      <td className="px-4 py-3 font-medium align-top">{vocab.meaning}</td>
+                      <td className="px-4 py-3 align-top">
+                        <div className="italic text-slate-700 mb-1">"{vocab.example}"</div>
+                        <div className="text-slate-500">{vocab.translation}</div>
+                      </td>
+                      <td className="px-4 py-3 text-slate-600 align-top">{vocab.grammar}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
